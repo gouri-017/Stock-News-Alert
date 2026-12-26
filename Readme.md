@@ -68,7 +68,6 @@ mail2=your_receiver_email
 new_gmail_pass=your_email_app_password
 ```
 
-Never upload your `.env` file or expose your API keys and email credentials publicly.
 
 ### 4. Run the application
 
@@ -80,17 +79,15 @@ python main.py
 
 - Stock and company symbols are hardcoded.
 - The percentage-change threshold is configured in the source code.
-- Email notifications are implemented but disabled by default.
-- API error handling can be improved.
+
+
 
 ## Future Improvements
 
 - Allow users to select companies dynamically.
 - Make the percentage-change threshold configurable.
-- Improve API error handling and validation.
-- Enable email notifications.
 - Support monitoring multiple stocks.
 
 ## Disclaimer
 
-This project was developed for educational purposes to practice Python programming, API integration, data processing, and email automation. It does not execute trades or provide investment recommendations.
+I developed this to practice API integration, data processing, and email automation. It does not execute trades or provide investment recommendations(for now).
