@@ -46,7 +46,7 @@ Stock-News-Alert/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/Stock-News-Alert.git
+git clone https://github.com/gouri-017/Stock-News-Alert.git
 cd Stock-News-Alert
 ```
 
