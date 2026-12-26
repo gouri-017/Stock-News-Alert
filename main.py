@@ -64,7 +64,7 @@ data = response.json()["Time Series (Daily)"]
 data_list = [value for (key,value) in data.items()]
 yesterday_data = data_list[0]
 yesterday_closing_price = yesterday_data["4. close"]
-previous_day_data = data_list[3]
+previous_day_data = data_list[1]
 previous_day_closing_price = previous_day_data["4. close"]
 
 # Finding the difference between Yesterday's and Day before's closing price for the Market
@@ -77,15 +77,18 @@ if difference < 0:
 else:
     up_down = "rise"
 # Finding the Difference percent To Check if there is a Huge Fall or Rise in price
-diff_percent = round((difference / float(yesterday_closing_price)) * 100)
-diff_percent = abs(diff_percent)
+
+diff_percent = round(
+    abs(difference / float(previous_day_closing_price)) * 100,
+    2
+)
 # print(diff_percent)
 
 # if the difference Percent is Huge Getting Some Latest News Articles for that Company and
 # Sending mail to  User to Alert Him of the Change
 
 # can change the percent for when to send the message to however we want
-if diff_percent >= 1:
+if diff_percent >= 5:
     news_response = requests.get(NEWS_ENDPOINT, params=news_params)
     news_data = news_response.json()
     fetch_articles()
