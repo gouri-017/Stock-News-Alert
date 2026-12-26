@@ -64,7 +64,7 @@ data = response.json()["Time Series (Daily)"]
 data_list = [value for (key,value) in data.items()]
 yesterday_data = data_list[0]
 yesterday_closing_price = yesterday_data["4. close"]
-previous_day_data = data_list[1]
+previous_day_data = data_list[3]
 previous_day_closing_price = previous_day_data["4. close"]
 
 # Finding the difference between Yesterday's and Day before's closing price for the Market
@@ -90,12 +90,11 @@ if diff_percent >= 1:
     news_data = news_response.json()
     fetch_articles()
     print(articles)
-    send_mail()
+    # send_mail()
 
-# print(diff_percent)
-#
-# print(up_down)
-# print(yesterday_closing_price)
-# print(previous_day_closing_price)
+print(diff_percent)
+print(up_down)
+print(yesterday_closing_price)
+print(previous_day_closing_price)
 
-#
+
